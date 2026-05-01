@@ -250,22 +250,22 @@ class Application(Application):
 
     def _move_forward(self):
         """ """
-        self._runtime._default_action = [1, 0]
+        self._runtime._default_action = [0.02, 0]
         self.perform_action()
 
     def _move_back(self):
         """ """
-        self._runtime._default_action = [-1, 0]
+        self._runtime._default_action = [-0.02, 0]
         self.perform_action()
 
     def _move_left(self):
         """ """
-        self._runtime._default_action = [0, -1]
+        self._runtime._default_action = [0, -0.2]
         self.perform_action()
 
     def _move_right(self):
         """ """
-        self._runtime._default_action = [0, 1]
+        self._runtime._default_action = [0, 0.2]
         self.perform_action()
 
 

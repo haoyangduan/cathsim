@@ -111,7 +111,7 @@ class Scene(composer.Arena):
         """Add cameras to the scene."""
         self.top_camera = self.add_camera(
             "top_camera",
-            [-0.03, 0.125, 0.25],
+            [-0.03, 0.125, 0.5],
             quat=[1, 0, 0, 0],
         )
         self.top_camera_close = self.add_camera(
@@ -450,7 +450,7 @@ class Navigate(composer.Task):
 
         # Set initial guidewire pose
         guidewire_pose = variation.evaluate(
-            self._guidewire_initial_pose, random_state=random_state
+        self._guidewire_initial_pose, random_state=random_state
         )
         self._guidewire.set_pose(physics, position=guidewire_pose)
 

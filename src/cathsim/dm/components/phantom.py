@@ -58,7 +58,9 @@ class Phantom(BasePhantom):
             rgba (list): List of RGBA values (normalized to 1.0)
         """
         self.rgba = rgba
-        self._mjcf_root.find("geom", "visual").rgba = self.rgba
+        visual = self._mjcf_root.find("geom", "visual")
+        if visual is not None:
+           visual.rgba = self.rgba
         collision_rgba = rgba.copy()
         collision_rgba[-1] = 0
         self._mjcf_root.default.geom.set_attributes(rgba=collision_rgba)

@@ -1,3 +1,5 @@
+import ast
+import numpy as np
 import argparse as ap
 import os
 from pathlib import Path
@@ -119,11 +121,13 @@ def cmd_visualize_agent(args=None):
 
 def cmd_run_env(args=None):
     """
+    
     Runs the environment.
 
     :param args:  (Default value = None)
 
     """
+    
     from argparse import ArgumentParser
 
     from cathsim.dm import make_dm_env
@@ -137,11 +141,13 @@ def cmd_run_env(args=None):
     ap.add_argument("--visualize-target", action="store_true")
 
     args = ap.parse_args(args)
+    if isinstance(args.target, str) and args.target.startswith("["):
+        args.target = np.array(ast.literal_eval(args.target))
 
     env = make_dm_env(
         phantom=args.phantom,
-        use_pixels=True,
-        use_segment=True,
+        use_pixels=False,
+        use_segment=False,
         target=args.target,
         visualize_sites=False,
         visualize_target=args.visualize_target,
